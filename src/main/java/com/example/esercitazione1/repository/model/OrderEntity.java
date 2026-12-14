@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -71,6 +73,7 @@ public class OrderEntity {
     private Double totale;
 
     @NotNull
+    @Enumerated(EnumType.STRING)
     private StatoEnum statoOrdine;
 
     @NotNull

@@ -1,4 +1,12 @@
 package com.example.esercitazione1.exception;
 
-public record ApiErrorResponse(int status, String error, String message) {
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class ApiErrorResponse {
+    private int status;
+    private String error;
+    private String message;
 }

@@ -56,9 +56,8 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public List<OrderDTO> getAllOrders(StatoEnum statoOrdine) {
         if (statoOrdine != null) {
-            return orderRepository.findAll()
+            return orderRepository.findAllByStatoOrdine(statoOrdine)
                     .stream()
-                    .filter(order -> order.getStatoOrdine() == statoOrdine)
                     .map(orderMapper::mapToDTO)
                     .toList();
         } else {
@@ -84,11 +83,13 @@ public class OrderServiceImpl implements OrderService {
         if (newStatus == null) {
             return false;
         }
-        return switch (currentStatus) {
-            case RICEVUTO -> newStatus == StatoEnum.IN_LAVORAZIONE || newStatus == StatoEnum.ANNULLATO;
-            case IN_LAVORAZIONE -> newStatus == StatoEnum.SPEDITO || newStatus == StatoEnum.ANNULLATO;
-            case SPEDITO, ANNULLATO -> false;
-        };
+        if (currentStatus == StatoEnum.RICEVUTO) {
+            return newStatus == StatoEnum.IN_LAVORAZIONE || newStatus == StatoEnum.ANNULLATO;
+        }
+        if (currentStatus == StatoEnum.IN_LAVORAZIONE) {
+            return newStatus == StatoEnum.SPEDITO || newStatus == StatoEnum.ANNULLATO;
+        }
+        return false;
     }
 
     @Override

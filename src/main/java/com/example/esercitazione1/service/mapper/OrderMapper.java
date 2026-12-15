@@ -5,10 +5,12 @@ import com.example.esercitazione1.repository.model.OrderEntity;
 import com.example.esercitazione1.service.dto.OrderDTO;
 import org.mapstruct.Mapper;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = {ClientMapper.class, RigaOrdineMapper.class})
 public abstract class OrderMapper {
 
-   public abstract OrderDTO mapToDTO(OrderEntity entity);
-   public abstract OrderEntity mapToEntity(OrderDTO dto);
-   public abstract OrderResponse mapToResponse(OrderDTO dto);
+   public abstract OrderDTO toDTO(OrderEntity entity);
+
+   public abstract OrderEntity toEntity(OrderDTO dto);
+
+   public abstract OrderResponse toResponse(OrderDTO dto);
 }

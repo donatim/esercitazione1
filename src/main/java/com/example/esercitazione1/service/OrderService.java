@@ -13,6 +13,7 @@ public interface OrderService {
     List<OrderDTO> getAllOrders(StatoEnum statoOrdine);
     OrderDTO updateStatus(Long id, StatoEnum statoOrdine);
     List<StaticsDTO> getOrderStatistics();
+    List<OrderDTO> getOrdersByClienteId(Long clienteId);
 
 
 }

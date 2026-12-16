@@ -57,6 +57,8 @@ PostgreSQL contiene dati relazionali come clienti, prodotti, ordini e righe d'or
 MongoDB conserva lo storico delle operazioni degli ordini.
 
 MockServer espone il servizio esterno utilizzato per la verifica dei CAP.
+All'avvio, carica automaticamente da `mockserver/expectations.json` la risposta
+per la verifica del CAP `20100` (Milano).
 
 ## Configurazione
 

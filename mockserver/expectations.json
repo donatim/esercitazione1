@@ -1,0 +1,42 @@
+[
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/indirizzi/verifica",
+      "queryStringParameters": {
+        "cap": ["20100"]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "cap": "20100",
+        "comune": "Milano",
+        "valido": true
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/indirizzi/verifica",
+      "queryStringParameters": {
+        "cap": ["00000"]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "cap": "00000",
+        "comune": null,
+        "valido": false
+      }
+    }
+  }
+]

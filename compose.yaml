@@ -47,6 +47,13 @@ services:
     container_name: mockserver
     ports:
       - "1080:1080"
+    command:
+      - -serverPort
+      - "1080"
+      - --init
+      - /config/expectations.json
+    volumes:
+      - ./mockserver/expectations.json:/config/expectations.json:ro
     environment:
       MOCKSERVER_SERVER_PORT: 1080
 

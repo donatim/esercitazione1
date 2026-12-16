@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "prodotti")
 @NoArgsConstructor
@@ -15,6 +17,6 @@ public class ProductEntity {
     private String codice;
     private String nome;
     private String descrizione;
-    private Double prezzo;
+    private BigDecimal prezzo;
     private Boolean disponibile;
 }

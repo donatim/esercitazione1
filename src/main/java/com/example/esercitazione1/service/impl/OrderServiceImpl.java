@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -64,7 +65,7 @@ public class OrderServiceImpl implements OrderService {
         orderEntity.setCliente(cliente);
 
         List<RigaOrdineEntity> righeOrdine = new ArrayList<>();
-        double totaleOrdine = 0;
+        BigDecimal totaleOrdine = BigDecimal.valueOf(0);
         for (var rigaDTO : orderDTO.getRigaOrdine()) {
             if (rigaDTO == null || rigaDTO.getProdotto() == null || rigaDTO.getProdotto().getId() == null
                     || rigaDTO.getQuantita() == null || rigaDTO.getQuantita() <= 0) {
@@ -75,7 +76,7 @@ public class OrderServiceImpl implements OrderService {
                     .orElseThrow(ProductNotFoundException::new);
             if(Boolean.FALSE.equals(prodotto.getDisponibile()))
                 throw new IllegalArgumentException("Il prodotto con ID " + prodotto.getId() + " non è disponibile.");
-            double totaleRiga = prodotto.getPrezzo() * rigaDTO.getQuantita();
+            BigDecimal totaleRiga = prodotto.getPrezzo().multiply(BigDecimal.valueOf(rigaDTO.getQuantita()));
 
             RigaOrdineEntity rigaOrdine = new RigaOrdineEntity();
             rigaOrdine.setProduct(prodotto);
@@ -87,7 +88,7 @@ public class OrderServiceImpl implements OrderService {
             rigaOrdine.setTotaleRiga(totaleRiga);
             rigaOrdine.setOrdine(orderEntity);
             righeOrdine.add(rigaOrdine);
-            totaleOrdine += totaleRiga;
+            totaleOrdine = totaleOrdine.add(totaleRiga);
         }
 
         orderEntity.setRigaOrdine(righeOrdine);

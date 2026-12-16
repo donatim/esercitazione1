@@ -1,4 +1,4 @@
-package com.example.esercitazione1.service;
+package com.example.esercitazione1.service.impl;
 
 import com.example.esercitazione1.controller.model.response.TokenResponse;
 import org.springframework.beans.factory.annotation.Value;

@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -15,7 +16,7 @@ public class OrderDTO {
     private Long id;
     private String codiceOrdine;
     private LocalDateTime dataOrdine;
-    private Double totale;
+    private BigDecimal totale;
     private StatoEnum statoOrdine;
     private ClientDTO cliente;
     private List<RigaOrdineDTO> rigaOrdine;

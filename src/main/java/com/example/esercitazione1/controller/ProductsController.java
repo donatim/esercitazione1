@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/prodotti")
+@RequestMapping("/api/admin/prodotti")
 @Slf4j
 @Validated
 public class ProductsController {

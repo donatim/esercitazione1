@@ -1,15 +1,15 @@
 package com.example.esercitazione1.controller.model.request;
 
-import lombok.Data;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 
-import java.util.Map;
+import java.util.List;
 
 @Data
 public class OrderRequest {
     @NotNull
     private Long clienteId;
     @NotEmpty
-    private Map<Long, Integer> prodottiQuantita;
+    private List<Prodotto> prodotti;
 }

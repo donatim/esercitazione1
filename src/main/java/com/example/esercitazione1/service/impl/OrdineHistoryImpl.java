@@ -6,6 +6,8 @@ import com.example.esercitazione1.service.dto.OrdineHistoryDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class OrdineHistoryImpl implements OrdineHistoryService {
 
@@ -13,19 +15,7 @@ public class OrdineHistoryImpl implements OrdineHistoryService {
     private OrdineHistoryRepository ordineHistoryRepository;
 
     @Override
-    public OrdineHistoryDTO getOrdineHistoryById(Long id) {
-        return ordineHistoryRepository.findByOrdineId(id)
-                .map(ordineHistory -> new OrdineHistoryDTO(
-                        ordineHistory.getId(),
-                        ordineHistory.getOrdineId(),
-                        ordineHistory.getCodiceOrdine(),
-                        ordineHistory.getUsername(),
-                        ordineHistory.getOperazione(),
-                        ordineHistory.getStatoPrecedente(),
-                        ordineHistory.getStatoNuovo(),
-                        ordineHistory.getDescrizione(),
-                        ordineHistory.getTimestamp()
-                ))
-                .orElse(null);
+    public List<OrdineHistoryDTO> getOrdineHistoryById(Long id) {
+        return ordineHistoryRepository.findByOrdineId(id);
     }
 }

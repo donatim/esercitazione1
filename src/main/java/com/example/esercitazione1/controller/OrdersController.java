@@ -2,25 +2,26 @@ package com.example.esercitazione1.controller;
 
 import com.example.esercitazione1.controller.model.request.OrderRequest;
 import com.example.esercitazione1.controller.model.response.OrderResponse;
+import com.example.esercitazione1.controller.model.response.OrdineHistoryResponse;
 import com.example.esercitazione1.repository.model.StatoEnum;
+import com.example.esercitazione1.service.OrderService;
 import com.example.esercitazione1.service.OrdineHistoryService;
 import com.example.esercitazione1.service.dto.*;
-import com.example.esercitazione1.service.OrderService;
 import com.example.esercitazione1.service.mapper.OrderMapper;
+import com.example.esercitazione1.service.mapper.OrdineHistoryMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.annotation.Validated;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 
@@ -38,6 +39,8 @@ public class OrdersController {
     private OrdineHistoryService ordineHistoryService;
     @Autowired
     private OrderMapper orderMapper;
+    @Autowired
+    private OrdineHistoryMapper historyMapper;
 
     @PostMapping("/user/ordini")
     @Operation(summary = "Crea un nuovo ordine", description = "Crea un nuovo ordine con i dettagli forniti nel corpo della richiesta.")
@@ -51,13 +54,13 @@ public class OrdersController {
         ClientDTO cliente = new ClientDTO();
         cliente.setId(orderRequest.getClienteId());
 
-        List<RigaOrdineDTO> righeOrdine = orderRequest.getProdottiQuantita().entrySet().stream()
+        List<RigaOrdineDTO> righeOrdine = orderRequest.getProdotti().stream()
                 .map(entry -> {
                     ProductDTO prodotto = new ProductDTO();
-                    prodotto.setId(entry.getKey());
+                    prodotto.setId(entry.getProdottoId());
                     RigaOrdineDTO riga = new RigaOrdineDTO();
                     riga.setProdotto(prodotto);
-                    riga.setQuantita(entry.getValue());
+                    riga.setQuantita(entry.getQuantita());
                     return riga;
                 })
                 .toList();
@@ -124,7 +127,6 @@ public class OrdersController {
         return ResponseEntity.ok(statistics);
     }
 
-    @PreAuthorize("#clienteId == autentication.id or hasRole('ADMIN')")
     @GetMapping("/user/clienti/{clienteId}")
     @Operation(summary = "Recupera tutti gli ordini di un cliente", description = "Recupera i dettagli di tutti gli ordini effettuati da un cliente specifico utilizzando l'ID del cliente.")
     @ApiResponses(value = {
@@ -141,13 +143,17 @@ public class OrdersController {
         return ResponseEntity.ok(orderResponses);
     }
 
-    @PreAuthorize("#id == autentication.id or hasRole('ADMIN')")
     @GetMapping("/user/{id}/storico")
-    public ResponseEntity<OrdineHistoryDTO> getOrdineHistory(@PathVariable Long id) {
-        OrdineHistoryDTO ordineHistory = ordineHistoryService.getOrdineHistoryById(id);
-        if (ordineHistory == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(ordineHistory);
+    @Operation(summary = "Recupera lo storico di un ordine", description = "Recupera tutti i cambiamenti effettuati di un ordine")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Storico recuperato con successo", content = @Content(mediaType = "application/json", schema = @Schema(implementation = OrdineHistoryResponse.class))),
+            @ApiResponse(responseCode = "404", description = "Storico non trovato", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    })
+    public ResponseEntity<List<OrdineHistoryResponse>> getOrdineHistory(@PathVariable @Positive Long id) {
+        List<OrdineHistoryDTO> ordineHistoryDTOS = ordineHistoryService.getOrdineHistoryById(id);
+        List<OrdineHistoryResponse> ordineHistoryResponse = ordineHistoryDTOS.stream()
+                .map(historyMapper::toResponse)
+                .toList();
+        return ResponseEntity.ok(ordineHistoryResponse);
     }
 }

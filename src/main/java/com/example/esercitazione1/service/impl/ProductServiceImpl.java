@@ -29,8 +29,8 @@ public class ProductServiceImpl implements ProductService {
         productEntity.setDescrizione(productDTO.getDescrizione());
         productEntity.setPrezzo(productDTO.getPrezzo());
         productEntity.setDisponibile(productDTO.getDisponibile());
-        productRepository.save(productEntity);
-        return productMapper.toDTO(productEntity);
+        ProductEntity savedProduct = productRepository.save(productEntity);
+        return productMapper.toDTO(savedProduct);
     }
 
     @Override

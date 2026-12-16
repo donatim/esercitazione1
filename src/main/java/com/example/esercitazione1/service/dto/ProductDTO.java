@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -12,6 +14,6 @@ public class ProductDTO {
     private String codice;
     private String nome;
     private String descrizione;
-    private Double prezzo;
+    private BigDecimal prezzo;
     private Boolean disponibile;
 }

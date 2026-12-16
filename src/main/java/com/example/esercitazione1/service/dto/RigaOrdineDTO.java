@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -11,7 +13,7 @@ public class RigaOrdineDTO {
     private Long id;
     private ProductDTO prodotto;
     private Integer quantita;
-    private Double prezzoUnitario;
-    private Double totaleRiga;
+    private BigDecimal prezzoUnitario;
+    private BigDecimal totaleRiga;
     private OrderDTO ordine;
 }

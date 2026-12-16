@@ -25,5 +25,6 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
             "FROM OrderEntity o GROUP BY o.statoOrdine")
     List<StaticsDTO> countOrdersByStatoOrdine();
 
+    @EntityGraph(attributePaths = {"cliente", "rigaOrdine", "rigaOrdine.product"})
     List<OrderEntity> findByClienteId(Long clienteId);
 }

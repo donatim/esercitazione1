@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/api/clienti")
+@RequestMapping("/api/admin/clienti")
 @Slf4j
 @Validated
 public class ClientController {

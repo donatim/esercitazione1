@@ -1,16 +1,17 @@
 services:
-  postgres:
+  postgres-flyway:
     image: 'postgres:16'
+    container_name: postgres-flyway
     environment:
-      - 'POSTGRES_DB=esercitazione2'
-      - 'POSTGRES_USER=admin'
-      - 'POSTGRES_PASSWORD=password'
+      POSTGRES_DB: postgres-flyway
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
     ports:
-      - "5433:5432"
+      - "5432:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - postgres-flyway:/var/lib/postgresql/data
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U admin -d esercitazione2" ]
+      test: [ "CMD-SHELL", "pg_isready -U admin -d postgres-flyway" ]
       interval: 5s
       retries: 10
 
@@ -55,16 +56,16 @@ services:
     ports:
       - '8080:8080'
     environment:
-      - 'SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/esercitazione2'
-      - 'SPRING_DATASOURCE_USERNAME=admin'
-      - 'SPRING_DATASOURCE_PASSWORD=password'
-      - 'SPRING_DATASOURCE_URL_MONGO=mongodb://root:root@mongo:27017/spring_course?authSource=admin'
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-flyway:5432/postgres-flyway
+      SPRING_DATASOURCE_URL_MONGO: mongodb://root:root@mongo:27017/spring_course?authSource=admin
+    env_file:
+      - config-env/dev.env
     depends_on:
-      postgres:
+      postgres-flyway:
         condition: service_healthy
       mongo:
         condition: service_healthy
 
 volumes:
-  pgdata:
+  postgres-flyway:
   dati-mongodb:

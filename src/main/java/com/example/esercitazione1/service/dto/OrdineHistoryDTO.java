@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class OrdineHistoryDTO {
     private String id;
-    private Long orderId;
+    private Long ordineId;
     private String codiceOrdine;
     private String username;
     private String operazione;
